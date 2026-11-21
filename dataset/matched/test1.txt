@@ -1,0 +1,1 @@
+This is a SUSPICIOUS_TEST_PATTERN for testing YARA.

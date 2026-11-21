@@ -1,0 +1,3 @@
+file,status,matched_rules,error
+dataset/matched/test1.txt,MATCH,Suspicious_Test_Pattern,
+dataset/clean/clean1.txt,NO MATCH,,
