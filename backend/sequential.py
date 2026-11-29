@@ -1,40 +1,42 @@
+import argparse
 import csv
 import time
 from pathlib import Path
+
 from backend.yara_engine import YaraEngine
 
 
 def scan_directory(dataset_path, output_csv="results/sequential_results.csv"):
 
     dataset_path = Path(dataset_path)
-    engine = YaraEngine()
 
-    files = [
+    if not dataset_path.exists() or not dataset_path.is_dir():
+        raise ValueError(f"Dataset directory not found: {dataset_path}")
+
+    files = sorted(
         file for file in dataset_path.rglob("*")
         if file.is_file()
-    ]
+    )
 
+    engine = YaraEngine()
     results = []
 
+    # Measure scanning time only
     start_time = time.perf_counter()
 
     for file in files:
-        result = engine.scan_file(file)
-        results.append(result)
+        results.append(engine.scan_file(file))
 
-    end_time = time.perf_counter()
-
-    execution_time = end_time - start_time
+    execution_time = time.perf_counter() - start_time
 
     output_path = Path(output_csv)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with open(output_path, "w", newline="") as csvfile:
+    with output_path.open("w", newline="", encoding="utf-8") as csvfile:
         writer = csv.DictWriter(
             csvfile,
             fieldnames=["file", "status", "matched_rules", "error"]
         )
-
         writer.writeheader()
 
         for result in results:
@@ -44,20 +46,31 @@ def scan_directory(dataset_path, output_csv="results/sequential_results.csv"):
 
     return {
         "total_files": len(files),
-        "matched_files": sum(
-            1 for result in results if result["status"] == "MATCH"
-        ),
+        "matched_files": sum(r["status"] == "MATCH" for r in results),
+        "clean_files": sum(r["status"] == "NO MATCH" for r in results),
+        "error_files": sum(r["status"] == "ERROR" for r in results),
         "execution_time": execution_time,
-        "results": results,
         "csv_file": str(output_path)
     }
 
 
 if __name__ == "__main__":
-    report = scan_directory("dataset")
+    parser = argparse.ArgumentParser(
+        description="Sequential YARA directory scanner"
+    )
+
+    parser.add_argument("--dataset", required=True)
+    parser.add_argument("--output", required=True)
+
+    args = parser.parse_args()
+
+    report = scan_directory(args.dataset, args.output)
 
     print("\n===== SEQUENTIAL SCANNING REPORT =====")
+    print("Dataset:", args.dataset)
     print("Total Files:", report["total_files"])
     print("Matched Files:", report["matched_files"])
-    print("Execution Time:", round(report["execution_time"], 6), "seconds")
+    print("Clean Files:", report["clean_files"])
+    print("Error Files:", report["error_files"])
+    print("Wall-clock Scan Time:", f"{report['execution_time']:.6f}", "seconds")
     print("CSV Report:", report["csv_file"])
