@@ -1,0 +1,4 @@
+dataset,files,processes,runs,average_seconds,median_seconds,minimum_seconds,maximum_seconds
+Small,1000,2,5,0.096079,0.086007,0.058992,0.143671
+Medium,5000,2,5,0.318931,0.297901,0.291167,0.410382
+Large,10000,2,5,0.679489,0.680386,0.581010,0.835249
