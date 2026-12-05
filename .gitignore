@@ -12,3 +12,7 @@ dataset/benchmarks/
 # Individual MPI benchmark run results
 results/mpi_*_run*.csv
 
+
+# Individual multiprocessing benchmark run results
+results/multiprocessing_*_run*.csv
+results/multiprocessing_*_[0-9].csv
