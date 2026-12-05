@@ -10,7 +10,7 @@ datasets = {
     "Large": ("dataset/benchmarks/large", 10000),
 }
 
-process_counts = [2]
+process_counts = [1,2]
 repetitions = 5
 summary = []
 
@@ -25,8 +25,7 @@ for name, (dataset_path, expected_files) in datasets.items():
         for run in range(1, repetitions + 1):
 
             output_csv = (
-                f"results/mpi_{name.lower()}_run{run}.csv"
-            )
+                f"results/mpi_{name.lower()}_{processes}p_run{run}.csv"            )
 
             command = [
                 "mpirun",
