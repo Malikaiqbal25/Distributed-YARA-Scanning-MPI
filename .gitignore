@@ -5,3 +5,10 @@ __pycache__/
 .idea/
 .vscode/
 dataset/benchmarks/
+
+# Local backup files
+*_backup.md
+
+# Individual MPI benchmark run results
+results/mpi_*_run*.csv
+
