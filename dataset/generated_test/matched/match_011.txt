@@ -1,0 +1,3 @@
+Synthetic YARA test file.
+SUSPICIOUS_TEST_PATTERN
+Test file number: 11

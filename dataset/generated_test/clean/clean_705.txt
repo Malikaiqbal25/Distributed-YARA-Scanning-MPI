@@ -1,0 +1,3 @@
+This is a harmless synthetic clean test file.
+Test file number: 705
+No detection marker is included.
