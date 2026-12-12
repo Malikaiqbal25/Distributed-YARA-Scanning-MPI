@@ -611,17 +611,7 @@ The project is developed for academic research, parallel computing education, an
 - GUI scanner comparison utility and generated test dataset added.
 - Professional project report pending.
 
-## 16. Future Work
-
-Future development will focus on:
-
-- Evaluating scalability on larger workloads and across multiple nodes.
-- Preparing the complete professional project report.
-- Adding detailed trade-off analysis between MPI and Multiprocessing.
-- Completing the computational parallelism mapping table.
-- Further improving workload distribution and performance.
-
-## 17. Repository
+## 16. Repository
 
 GitHub Repository:
 
