@@ -44,17 +44,37 @@ Distributed-YARA-Scanning-MPI/
 │   ├── run_mpi_benchmarks.py
 │   ├── run_multiprocessing_benchmarks.py
 │   ├── generate_performance_report.py
-│   └── generate_strong_scaling_report.py
+│   ├── generate_performance_graphs.py
+│   ├── generate_strong_scaling_report.py
+│   ├── run_weak_scaling_benchmarks.py
+│   └── generate_weak_scaling_report.py
 ├── dataset/
 │   ├── benchmarks/
 │   ├── clean/
-│   └── matched/
+│   ├── matched/
+│   └── weak_scaling/
+│       ├── p1/
+│       ├── p2/
+│       ├── p3/
+│       └── p4/
 ├── results/
 │   ├── sequential_benchmark_summary.csv
 │   ├── mpi_benchmark_summary.csv
 │   ├── multiprocessing_benchmark_summary.csv
 │   ├── performance_comparison.csv
-│   └── strong_scaling_comparison.csv
+│   ├── strong_scaling_comparison.csv
+│   ├── graphs/
+│   │   ├── 01_performance_comparison.png
+│   │   ├── 02_mpi_median_speedup.png
+│   │   ├── 03_multiprocessing_median_speedup.png
+│   │   ├── 04_mpi_median_efficiency_percent.png
+│   │   ├── 05_multiprocessing_median_efficiency_percent.png
+│   │   ├── 06_weak_scaling_runtime.png
+│   │   └── 07_weak_scaling_efficiency.png
+│   └── weak_scaling/
+│       ├── weak_scaling_summary.csv
+│       ├── weak_scaling_efficiency.csv
+│       └── individual run CSV files (40 runs)
 ├── docs/
 │   └── PARALLELIZATION_PLAN.md
 ├── reports/
@@ -372,6 +392,99 @@ python3 -m utils.generate_strong_scaling_report
 The combined results are saved in:
 
 `results/strong_scaling_comparison.csv`
+│   ├── graphs/
+│   │   ├── 01_performance_comparison.png
+│   │   ├── 02_mpi_median_speedup.png
+│   │   ├── 03_multiprocessing_median_speedup.png
+│   │   ├── 04_mpi_median_efficiency_percent.png
+│   │   ├── 05_multiprocessing_median_efficiency_percent.png
+│   │   ├── 06_weak_scaling_runtime.png
+│   │   └── 07_weak_scaling_efficiency.png
+
+### Weak Scaling
+
+Weak scaling evaluates performance when workload increases proportionally with the number of processes. These experiments used 1,000 files per process, with 1, 2, 3, and 4 processes. Each configuration was executed five times for both MPI and Python Multiprocessing, resulting in 40 benchmark runs.
+
+| Processes | Total Files | Matched | Clean |
+|---:|---:|---:|---:|
+| 1 | 1,000 | 100 | 900 |
+| 2 | 2,000 | 200 | 1,800 |
+| 3 | 3,000 | 300 | 2,700 |
+| 4 | 4,000 | 400 | 3,600 |
+
+### Weak Scaling Results
+
+Median execution time in seconds:
+
+| Processes | Total Files | MPI (s) | Multiprocessing (s) |
+|---:|---:|---:|---:|
+| 1 | 1,000 | 0.088547 | 0.092898 |
+| 2 | 2,000 | 0.079669 | 0.101715 |
+| 3 | 3,000 | 0.089812 | 0.125644 |
+| 4 | 4,000 | 0.134241 | 0.206516 |
+
+### Weak Scaling Efficiency
+
+Weak scaling efficiency is calculated using the one-process execution time as the baseline:
+
+`Weak Scaling Efficiency = (T1 / Tp) × 100`
+
+| Processes | MPI Efficiency | Multiprocessing Efficiency |
+|---:|---:|---:|
+| 1 | 100.00% | 100.00% |
+| 2 | 111.14% | 91.33% |
+| 3 | 98.59% | 73.94% |
+| 4 | 65.96% | 44.98% |
+
+### Weak Scaling Analysis
+
+MPI maintained relatively stable execution times up to three processes, while its execution time increased at four processes. Multiprocessing showed a gradual increase in execution time as workload and process count increased.
+
+At four processes, MPI achieved 65.96% weak scaling efficiency, compared with 44.98% for Multiprocessing.
+
+The MPI efficiency value of 111.14% at two processes is above 100%. This can occur due to measurement variation and should not be interpreted as proof of genuine superlinear scaling.
+
+All experiments were conducted on a single Ubuntu virtual machine allocated four vCPUs. Therefore, these results evaluate workload scaling on one machine and do not demonstrate execution across multiple nodes.
+
+The weak scaling benchmark and report can be reproduced using:
+
+```bash
+python3 -m utils.run_weak_scaling_benchmarks
+python3 -m utils.generate_weak_scaling_report
+```
+
+Generated reports and individual benchmark CSV files are stored in `results/weak_scaling/`.
+
+### Performance Graphs
+
+The following graphs visualize the measured performance, strong scaling, and weak scaling results.
+
+#### Sequential vs Parallel Performance
+![Sequential vs Parallel Performance](results/graphs/01_performance_comparison.png)
+
+#### MPI Strong Scaling Speedup
+![MPI Median Speedup](results/graphs/02_mpi_median_speedup.png)
+
+#### Multiprocessing Strong Scaling Speedup
+![Multiprocessing Median Speedup](results/graphs/03_multiprocessing_median_speedup.png)
+
+#### MPI Parallel Efficiency
+![MPI Median Efficiency](results/graphs/04_mpi_median_efficiency_percent.png)
+
+#### Multiprocessing Parallel Efficiency
+![Multiprocessing Median Efficiency](results/graphs/05_multiprocessing_median_efficiency_percent.png)
+
+#### Weak Scaling Runtime
+![Weak Scaling Runtime](results/graphs/06_weak_scaling_runtime.png)
+
+#### Weak Scaling Efficiency
+![Weak Scaling Efficiency](results/graphs/07_weak_scaling_efficiency.png)
+
+All graphs can be regenerated using:
+
+```bash
+python3 -m utils.generate_performance_graphs
+```
 
 ### Measurement Considerations
 
@@ -471,8 +584,8 @@ The project is developed for academic research, parallel computing education, an
 - Speedup and parallel efficiency calculated.
 - Strong scaling analysis completed.
 - Benchmark summary and performance comparison CSV reports generated.
-- Weak scaling experiments pending.
-- Performance graphs pending.
+- Weak scaling experiments completed for MPI and Multiprocessing using 1–4 processes and five repetitions per configuration.
+- Seven performance graphs generated for performance comparison, speedup, efficiency, and weak scaling.
 - Professional project report pending.
 - Tkinter GUI development pending.
 
@@ -480,7 +593,7 @@ The project is developed for academic research, parallel computing education, an
 
 Future development will focus on:
 
-- Conducting weak scaling experiments.
+- Evaluating scalability on larger workloads and across multiple nodes.
 - Developing performance comparison graphs.
 - Preparing the complete professional project report.
 - Adding trade-off analysis between MPI and Multiprocessing.

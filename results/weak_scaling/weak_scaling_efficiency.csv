@@ -1,0 +1,9 @@
+paradigm,processes,total_files,median_seconds,weak_scaling_efficiency_percent
+MPI,1,1000,0.088547,100.00
+Multiprocessing,1,1000,0.092898,100.00
+MPI,2,2000,0.079669,111.14
+Multiprocessing,2,2000,0.101715,91.33
+MPI,3,3000,0.089812,98.59
+Multiprocessing,3,3000,0.125644,73.94
+MPI,4,4000,0.134241,65.96
+Multiprocessing,4,4000,0.206516,44.98

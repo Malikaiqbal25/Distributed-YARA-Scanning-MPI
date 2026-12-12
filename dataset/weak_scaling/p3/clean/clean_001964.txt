@@ -1,0 +1,2 @@
+Training sample 1964
+This is a normal synthetic training file.

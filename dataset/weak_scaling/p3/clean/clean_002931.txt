@@ -1,0 +1,2 @@
+Training sample 2931
+This is a normal synthetic training file.

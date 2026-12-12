@@ -1,0 +1,3 @@
+Training sample 360
+SUSPICIOUS_TEST_PATTERN
+Synthetic YARA benchmark file.
