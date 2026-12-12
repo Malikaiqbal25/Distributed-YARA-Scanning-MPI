@@ -21,8 +21,8 @@ All experiments use harmless, self-generated synthetic files. No real malware sa
 - Open MPI
 - mpi4py
 - Python Multiprocessing
-- Tkinter (planned GUI)
-- Matplotlib (planned visualization)
+- Tkinter (graphical user interface)
+- Matplotlib (performance visualization)
 
 ## 3. Project Structure
 
@@ -35,11 +35,17 @@ Distributed-YARA-Scanning-MPI/
 │   ├── yara_engine.py
 │   └── performance.py
 ├── gui/
-│   └── dashboard.py
+│   ├── dashboard.py
+│   ├── scanner_page.py
+│   ├── results_page.py
+│   ├── performance_page.py
+│   └── history_page.py
 ├── rules/
 │   └── rules.yar
 ├── utils/
 │   ├── dataset_generator.py
+│   ├── generate_test_dataset.py
+│   ├── compare_scanner_csv.py
 │   ├── run_sequential_benchmarks.py
 │   ├── run_mpi_benchmarks.py
 │   ├── run_multiprocessing_benchmarks.py
@@ -52,6 +58,7 @@ Distributed-YARA-Scanning-MPI/
 │   ├── benchmarks/
 │   ├── clean/
 │   ├── matched/
+│   ├── generated_test/
 │   └── weak_scaling/
 │       ├── p1/
 │       ├── p2/
@@ -80,6 +87,7 @@ Distributed-YARA-Scanning-MPI/
 ├── reports/
 ├── compare_results.py
 ├── main.py
+├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
@@ -112,7 +120,7 @@ source venv/bin/activate
 ### Install Python Dependencies
 
 ```bash
-pip install yara-python mpi4py matplotlib
+pip install -r requirements.txt
 ```
 
 ## 5. YARA Detection Rule
@@ -544,7 +552,19 @@ Example:
 python3 compare_results.py results/sequential_small.csv results/multiprocessing_small_4p_run5.csv
 ```
 
-## 12. Experimental Environment
+## 12. Graphical User Interface
+
+The Tkinter GUI provides five pages:
+
+- Dashboard
+- Scanner
+- Scan Results
+- Performance Analysis
+- Scan History
+
+Launch the application from the project root using `python3 main.py`.
+
+## 13. Experimental Environment
 
 The experiments were conducted in an Ubuntu virtual machine.
 
@@ -558,7 +578,7 @@ The experiments were conducted in an Ubuntu virtual machine.
 | Parallel Implementations | MPI and Multiprocessing |
 | Benchmark Repetitions | 5 per configuration |
 
-## 13. Testing and Ethical Considerations
+## 14. Testing and Ethical Considerations
 
 The project uses harmless, self-generated synthetic files for testing.
 
@@ -568,7 +588,7 @@ The YARA rule detects a synthetic test string and is not intended to identify ac
 
 The project is developed for academic research, parallel computing education, and performance evaluation.
 
-## 14. Current Development Status
+## 15. Current Development Status
 
 - YARA engine implemented.
 - Sequential scanner implemented.
@@ -586,24 +606,22 @@ The project is developed for academic research, parallel computing education, an
 - Benchmark summary and performance comparison CSV reports generated.
 - Weak scaling experiments completed for MPI and Multiprocessing using 1–4 processes and five repetitions per configuration.
 - Seven performance graphs generated for performance comparison, speedup, efficiency, and weak scaling.
+- Tkinter graphical user interface implemented.
+- Dashboard, Scanner, Scan Results, Performance Analysis, and Scan History pages implemented.
+- GUI scanner comparison utility and generated test dataset added.
 - Professional project report pending.
-- Tkinter GUI development pending.
 
-## 15. Future Work
+## 16. Future Work
 
 Future development will focus on:
 
 - Evaluating scalability on larger workloads and across multiple nodes.
-- Developing performance comparison graphs.
 - Preparing the complete professional project report.
-- Adding trade-off analysis between MPI and Multiprocessing.
+- Adding detailed trade-off analysis between MPI and Multiprocessing.
 - Completing the computational parallelism mapping table.
-- Developing a Tkinter-based graphical user interface.
-- Integrating sequential, MPI, and Multiprocessing scanning into one application.
-- Evaluating scalability on larger datasets.
-- Improving workload distribution and performance.
+- Further improving workload distribution and performance.
 
-## 16. Repository
+## 17. Repository
 
 GitHub Repository:
 
